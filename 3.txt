@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>...</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    background: #1c1c1c;
+    color: #e8dfd1;
+    overflow-x: hidden;
+}
+
+/* ===== LANDING ===== */
+.landing {
+    height: 100vh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.landing::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: url("bg.jpg") center/cover no-repeat;
+    filter: brightness(0.65);
+}
+
+.landing::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(to bottom, transparent, #1c1c1c);
+}
+
+.overlay {
+    position: relative;
+    z-index: 2;
+}
+
+#type {
+    border-right: 2px solid #d6c7a1;
+    white-space: nowrap;
+}
+
+/* ===== SOFT BUTTON (YENİ) ===== */
+button {
+    margin-top: 15px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 30px; /* tamamen yuvarlak */
+    background: rgba(214,199,161,0.15);
+    color: #d6c7a1;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(6px);
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+
+button:hover {
+    background: #d6c7a1;
+    color: #1c1c1c;
+    transform: scale(1.05);
+}
+
+/* ===== LETTER ===== */
+.letter {
+    padding: 120px 10%;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 1.2s ease;
+}
+
+.letter.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.paper {
+    background: rgba(214,199,161,0.05);
+    border: 1px solid rgba(214,199,161,0.2);
+    padding: 40px;
+    border-radius: 10px;
+}
+
+/* ===== MEMORIES ===== */
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    padding: 100px 10%;
+
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 1.2s ease;
+}
+
+.row.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.photo {
+    width: 320px;
+    border: 10px solid #d6c7a1;
+    border-radius: 8px;
+    filter: sepia(0.25);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+
+.text {
+    max-width: 350px;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* ===== VIDEO ===== */
+.video-section {
+    padding: 120px 10%;
+    text-align: center;
+}
+
+video {
+    width: 100%;
+    max-width: 600px;
+    border: 8px solid #d6c7a1;
+    border-radius: 8px;
+}
+
+/* ===== FINAL ===== */
+.final {
+    padding: 120px 10%;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
+.final-box {
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.heart-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+.heart {
+    width: 90px;
+    border: 6px solid #d6c7a1;
+    border-radius: 6px;
+    filter: sepia(0.3);
+    transform: rotate(-3deg);
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+    .row {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .photo {
+        width: 80%;
+    }
+
+    .final .text {
+        font-size: 16px;
+        padding: 0 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LANDING -->
+<section class="landing">
+    <div class="overlay">
+        <h1 id="type"></h1>
+
+        <audio id="music" src="lalaland.mp3"></audio>
+
+        <p>İstersen bir şeyler eşlik edebilir</p>
+
+        <button onclick="music.play()">▶ Play</button>
+        <button onclick="music.pause()">⏸ Pause</button>
+    </div>
+</section>
+
+<!-- LETTER -->
+<section class="letter" id="letter">
+    <div class="paper">
+        <h2>Sana söylemek istediğim şey</h2>
+        <p id="letterText"></p>
+    </div>
+</section>
+
+<!-- 5 PHOTO -->
+<div class="row">
+    <img src="foto1.jpg" class="photo">
+    <div class="text">Anı 1</div>
+</div>
+
+<div class="row">
+    <img src="foto2.jpg" class="photo">
+    <div class="text">Anı 2</div>
+</div>
+
+<div class="row">
+    <img src="foto3.jpg" class="photo">
+    <div class="text">Anı 3</div>
+</div>
+
+<div class="row">
+    <img src="foto4.jpg" class="photo">
+    <div class="text">Anı 4</div>
+</div>
+
+<div class="row">
+    <img src="foto5.jpg" class="photo">
+    <div class="text">Anı 5</div>
+</div>
+
+<!-- VIDEO -->
+<section class="video-section">
+    <h2>Gelecek hakkında konuştuğumuz an</h2>
+    <video controls>
+        <source src="future.mp4" type="video/mp4">
+    </video>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+    <div class="final-box">
+        <div class="text">
+            Bir şans vermek istersen çok mutlu olurum,  
+            ama kararına saygı duyacağım.
+        </div>
+
+        <div class="heart-wrap">
+            <img src="kalp.jpg" class="heart">
+        </div>
+    </div>
+</section>
+
+<script>
+
+/* TYPEWRITER */
+const text = "Bunu sana söylemek için yaptım...";
+let i = 0;
+
+function type() {
+    if(i < text.length){
+        document.getElementById("type").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(type, 80);
+    }
+}
+type();
+
+/* LETTER */
+setTimeout(() => {
+    document.getElementById("letter").classList.add("show");
+    typeLetter();
+}, 3000);
+
+const letterText = "Bunu uzun uzun anlatmak yerine, sana hissettirmek istedim...";
+let j = 0;
+
+function typeLetter() {
+    if(j < letterText.length){
+        document.getElementById("letterText").innerHTML += letterText.charAt(j);
+        j++;
+        setTimeout(typeLetter, 40);
+    }
+}
+
+/* SCROLL */
+const rows = document.querySelectorAll('.row');
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting){
+            entry.target.classList.add('show');
+        }
+    });
+});
+
+rows.forEach(r => observer.observe(r));
+
+</script>
+
+</body>
+</html>
